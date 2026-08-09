@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Prediction & Travel Agent Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131b2e;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-color: #3b82f6;
+      --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      --success-color: #10b981;
+      --warning-color: #f59e0b;
+      --danger-color: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .btn {
+      background: var(--accent-gradient);
+      color: var(--text-primary);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    /* Watchlist & Search Layout */
+    .controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      background: rgba(30, 41, 59, 0.6);
+    }
+
+    /* Main Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 350px 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-primary);
+    }
+
+    /* Watchlist styling */
+    .watchlist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .watchlist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .watchlist-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateX(4px);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .watchlist-item.active {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: var(--accent-color);
+    }
+
+    .watchlist-city {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .watchlist-temp {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--accent-color);
+    }
+
+    /* Detail Weather display */
+    .weather-detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+
+    .main-temp {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1;
+      margin: 0.5rem 0;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .condition-badge {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .meta-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+
+    .meta-value {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /* Recommendation Banner */
+    .recommendation-banner {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .status-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .status-green {
+      background-color: var(--success-color);
+      box-shadow: 0 0 10px var(--success-color);
+    }
+
+    .status-red {
+      background-color: var(--danger-color);
+      box-shadow: 0 0 10px var(--danger-color);
+    }
+
+    .recommendation-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .recommendation-reasoning {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Forecast display */
+    .forecast-section {
+      margin-top: 2rem;
+    }
+
+    .forecast-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+
+    .forecast-card {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .forecast-card:hover {
+      background: rgba(255, 255, 255, 0.03);
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .forecast-day {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .forecast-icon {
+      font-size: 1.8rem;
+      margin: 0.5rem 0;
+    }
+
+    .forecast-temp {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .forecast-pop {
+      font-size: 0.75rem;
+      color: #60a5fa;
+      margin-top: 0.25rem;
+    }
+
+    /* Loading and errors */
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    .error-message {
+      padding: 1rem;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* Utility classes */
+    .flex-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>⛅ Weather & Travel Agent Dashboard</h1>
+        <p class="subtitle">Real-time weather insight and travel recommendations powered by Open-Meteo & Agent Bricks</p>
+      </div>
+      <button class="btn btn-secondary" id="btn-refresh">Refresh Data</button>
+    </header>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search and add city (e.g. Chicago, Tokyo, Paris)...">
+      </div>
+      <button class="btn" id="btn-search">Search City</button>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Left sidebar: Watchlist -->
+      <aside class="panel">
+        <div class="panel-title">
+          <span>Watchlist Cities</span>
+          <span style="font-size: 0.8rem; color: var(--text-secondary);">Select to view</span>
+        </div>
+        <div class="watchlist-items" id="watchlist-container">
+          <!-- Populated by JS -->
+        </div>
+      </aside>
+
+      <!-- Right content: Live weather detail -->
+      <main class="panel" style="min-height: 400px;">
+        <div id="weather-details-view">
+          <div class="loading-spinner">Select or search for a city to inspect weather details.</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // In-memory watchlist list of cities
+    let watchlist = ['Chicago', 'Austin', 'London', 'New York'];
+    let activeCity = 'Chicago';
+
+    // Map WMO codes to Emoji Icons
+    function getEmojiForWmoCode(code) {
+      if (code === 0) return '☀️'; // Clear
+      if ([1, 2].includes(code)) return '🌤️'; // Mainly clear / partly cloudy
+      if (code === 3) return '☁️'; // Overcast
+      if ([45, 48].includes(code)) return '🌫️'; // Fog
+      if ([51, 53, 55, 56, 57].includes(code)) return '🌧️'; // Drizzle
+      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return '🌧️'; // Rain
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return '❄️'; // Snow
+      if ([95, 96, 99].includes(code)) return '⛈️'; // Thunderstorm
+      return '🌡️';
+    }
+
+    function formatDateToDayName(dateStr) {
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const d = new Date(dateStr + 'T00:00:00');
+      return days[d.getDay()];
+    }
+
+    async function loadWatchlist() {
+      const container = document.getElementById('watchlist-container');
+      container.innerHTML = '';
+
+      for (const city of watchlist) {
+        const item = document.createElement('div');
+        item.className = `watchlist-item ${city.toLowerCase() === activeCity.toLowerCase() ? 'active' : ''}`;
+        item.onclick = () => selectCity(city);
+
+        // Fetch quick temp for each watchlist city
+        const response = await fetch(`/api/current?location=${encodeURIComponent(city)}`);
+        const data = await response.json();
+
+        if (data.status === 'success') {
+          item.innerHTML = `
+            <div class="watchlist-city">${data.resolved_name.split(',')[0]}</div>
+            <div class="watchlist-temp">${Math.round(data.temperature)}°C</div>
+          `;
+        } else {
+          item.innerHTML = `
+            <div class="watchlist-city">${city}</div>
+            <div class="watchlist-temp" style="color: var(--danger-color)">Error</div>
+          `;
+        }
+        container.appendChild(item);
+      }
+    }
+
+    async function selectCity(city) {
+      activeCity = city;
+      
+      // Update active state in sidebar UI
+      const items = document.querySelectorAll('.watchlist-item');
+      items.forEach(el => {
+        const cityName = el.querySelector('.watchlist-city').textContent.trim();
+        if (cityName.toLowerCase() === city.toLowerCase()) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+
+      const detailsView = document.getElementById('weather-details-view');
+      detailsView.innerHTML = `<div class="loading-spinner">Loading weather details for ${city}...</div>`;
+
+      try {
+        // Fetch Current Conditions
+        const currRes = await fetch(`/api/current?location=${encodeURIComponent(city)}`);
+        const current = await currRes.json();
+
+        if (current.error) {
+          detailsView.innerHTML = `<div class="error-message">Error: ${current.error}</div>`;
+          return;
+        }
+
+        // Fetch 5-day Forecast
+        const foreRes = await fetch(`/api/forecast?location=${encodeURIComponent(city)}&days=5`);
+        const forecast = await foreRes.json();
+
+        // Fetch Tomorrow's Recommendation
+        const tomorrowStr = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+        const recRes = await fetch(`/api/recommendation?location=${encodeURIComponent(city)}&date=${tomorrowStr}`);
+        const recommendation = await recRes.json();
+
+        let recommendationHTML = '';
+        if (recommendation.status === 'success') {
+          const statusClass = recommendation.umbrella_needed ? 'status-red' : 'status-green';
+          const statusTitle = recommendation.umbrella_needed ? 'Umbrella Needed Tomorrow' : 'No Umbrella Needed Tomorrow';
+          recommendationHTML = `
+            <div class="recommendation-banner">
+              <div class="status-indicator ${statusClass}"></div>
+              <div>
+                <div class="recommendation-title">${statusTitle}</div>
+                <div class="recommendation-reasoning">${recommendation.reasoning} ${recommendation.clothing_recommendation}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        let forecastCardsHTML = '';
+        if (forecast.status === 'success') {
+          forecast.forecast.forEach(day => {
+            forecastCardsHTML += `
+              <div class="forecast-card">
+                <div class="forecast-day">${formatDateToDayName(day.date)}</div>
+                <div class="forecast-icon">${getEmojiForWmoCode(day.weather_code)}</div>
+                <div class="forecast-temp">${Math.round(day.temp_max)}° / ${Math.round(day.temp_min)}°C</div>
+                <div class="forecast-pop">${day.precipitation_probability}% Rain</div>
+              </div>
+            `;
+          });
+        }
+
+        detailsView.innerHTML = `
+          <div class="weather-detail-header">
+            <div>
+              <h2 style="font-size: 1.8rem; font-weight:700;">${current.resolved_name}</h2>
+              <span class="condition-badge" style="margin-top: 0.5rem;">
+                ${getEmojiForWmoCode(current.weather_code)} ${current.weather_condition}
+              </span>
+            </div>
+            <div style="text-align: right;">
+              <div class="main-temp">${Math.round(current.temperature)}°C</div>
+              <div style="font-size: 0.85rem; color: var(--text-secondary);">Feels like ${Math.round(current.apparent_temperature)}°C</div>
+            </div>
+          </div>
+
+          ${recommendationHTML}
+
+          <div class="meta-grid">
+            <div class="meta-card">
+              <div class="meta-label">Humidity</div>
+              <div class="meta-value">${current.relative_humidity}%</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">Wind Speed</div>
+              <div class="meta-value">${current.wind_speed} km/h</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">Precipitation</div>
+              <div class="meta-value">${current.precipitation} mm</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">Timezone</div>
+              <div class="meta-value" style="font-size: 1rem; padding-top: 0.2rem;">${current.timezone}</div>
+            </div>
+          </div>
+
+          <div class="forecast-section">
+            <div class="forecast-title">5-Day Forecast</div>
+            <div class="forecast-grid">
+              ${forecastCardsHTML}
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        detailsView.innerHTML = `<div class="error-message">Error fetching details: ${err.message}</div>`;
+      }
+    }
+
+    async function handleSearch() {
+      const input = document.getElementById('search-input');
+      const city = input.value.trim();
+      if (!city) return;
+
+      // Validate city by trying to fetch current weather
+      const res = await fetch(`/api/current?location=${encodeURIComponent(city)}`);
+      const data = await res.json();
+
+      if (data.status === 'success') {
+        const resolvedCityName = data.resolved_name.split(',')[0];
+        
+        // Add to watchlist if not already there
+        if (!watchlist.some(c => c.toLowerCase() === resolvedCityName.toLowerCase())) {
+          watchlist.push(resolvedCityName);
+        }
+        
+        input.value = '';
+        activeCity = resolvedCityName;
+        await loadWatchlist();
+        await selectCity(resolvedCityName);
+      } else {
+        alert(`Could not find city "${city}". Please check spelling and try again.`);
+      }
+    }
+
+    document.getElementById('btn-refresh').onclick = async () => {
+      await loadWatchlist();
+      await selectCity(activeCity);
+    };
+
+    document.getElementById('btn-search').onclick = handleSearch;
+    document.getElementById('search-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleSearch();
+    });
+
+    // Initial Load
+    window.onload = async () => {
+      await loadWatchlist();
+      await selectCity(activeCity);
+    };
+  </script>
+</body>
+</html>

@@ -1,2 +1,1 @@
-# bootcamp-assignment-3
-bootcamp-assignment-3
+Write a Clean Readme file for this project.
