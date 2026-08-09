@@ -184,7 +184,30 @@ def get_forecast(location: str, days: int = 3) -> dict:
 
 
 def get_travel_recommendation(location: str, date_str: str) -> dict:
-    """Generate derived reasoning and clothing/travel advice for a specific date."""
+    """
+    Generate derived reasoning and clothing/travel advice for a specific date.
+
+    Decision thresholds:
+      Umbrella:
+        - umbrella_needed = True  if precip_probability > 40%  OR  precip_sum > 1.0 mm
+        - umbrella_needed = False otherwise
+      Clothing (based on daily min temperature):
+        - temp_min < 5°C   → heavy winter coat, gloves, and a beanie
+        - temp_min < 15°C  → a warm jacket or sweater
+        - temp_min >= 15°C → light layers
+      Additional clothing (based on daily max temperature):
+        - temp_max > 30°C  → shorts, breathable short-sleeved shirts, sunglasses, and sunblock
+        - temp_max > 22°C  → a comfortable t-shirt or light shirt
+      If umbrella_needed:
+        - also recommend waterproof shoes or a rain jacket
+
+    Args:
+        location: City/place name (e.g. "Chicago").
+        date_str: Target date string in YYYY-MM-DD format.
+
+    Returns:
+        dict containing recommendations and reasoning.
+    """
     try:
         target_date = datetime.strptime(date_str.strip(), "%Y-%m-%d").date()
     except ValueError:

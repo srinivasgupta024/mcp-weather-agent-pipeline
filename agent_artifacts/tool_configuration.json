@@ -1,0 +1,64 @@
+{
+  "mcp_server_name": "weather-prediction-service",
+  "mcp_server_url": "https://<your-databricks-workspace>.azuredatabricks.net/apps/weather-mcp-server",
+  "transport": "streamable-http",
+  "registered_tools": [
+    {
+      "name": "get_current_weather",
+      "description": "Get the current weather conditions for a specific location.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "City/place name (e.g. 'Chicago', 'Austin, TX', 'London')."
+          }
+        },
+        "required": ["location"]
+      }
+    },
+    {
+      "name": "get_forecast",
+      "description": "Get a multi-day weather forecast (up to 7 days) for a specific location.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "City/place name (e.g. 'Chicago', 'Austin, TX', 'London')."
+          },
+          "days": {
+            "type": "integer",
+            "description": "Number of forecast days (between 1 and 7). Defaults to 3.",
+            "default": 3
+          }
+        },
+        "required": ["location"]
+      }
+    },
+    {
+      "name": "get_travel_recommendation",
+      "description": "Get travel and clothing recommendations for a specific date at a location. Applies umbrella and clothing thresholds to forecast data.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "City/place name (e.g. 'Chicago', 'Austin, TX', 'London')."
+          },
+          "date": {
+            "type": "string",
+            "description": "Target date in YYYY-MM-DD format (within the next 7 days)."
+          }
+        },
+        "required": ["location", "date"]
+      }
+    }
+  ],
+  "databricks_agent_bricks_config": {
+    "agent_type": "Custom LLM",
+    "external_mcp_name": "weather-prediction-service",
+    "tools_enabled": ["get_current_weather", "get_forecast", "get_travel_recommendation"],
+    "notes": "Register the MCP server URL above in AI Gateway > MCPs > Add MCP. Ensure the Databricks App serving weather_mcp_server.py is deployed and running before registering."
+  }
+}

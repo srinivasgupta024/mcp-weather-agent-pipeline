@@ -77,8 +77,20 @@ def get_forecast(location: str, days: int = 3) -> dict:
 def get_travel_recommendation(location: str, date: str) -> dict:
     """
     Get travel and clothing recommendations for a specific date at a location.
-    The tool applies thresholds to forecast data (e.g. temperature limits, rain likelihood)
-    to provide smart recommendations on whether an umbrella, winter coat, or hot weather gear is needed.
+
+    Decision thresholds applied to forecast data:
+      Umbrella:
+        - umbrella_needed = True  if precip_probability > 40%  OR  precip_sum > 1.0 mm
+        - umbrella_needed = False otherwise
+      Clothing (based on daily min temperature):
+        - temp_min < 5°C   → heavy winter coat, gloves, and a beanie
+        - temp_min < 15°C  → a warm jacket or sweater
+        - temp_min >= 15°C → light layers
+      Additional clothing (based on daily max temperature):
+        - temp_max > 30°C  → shorts, breathable short-sleeved shirts, sunglasses, and sunblock
+        - temp_max > 22°C  → a comfortable t-shirt or light shirt
+      If umbrella_needed:
+        - also recommend waterproof shoes or a rain jacket
 
     Args:
         location: City/place name (e.g. "Chicago", "Austin, TX", "London").
