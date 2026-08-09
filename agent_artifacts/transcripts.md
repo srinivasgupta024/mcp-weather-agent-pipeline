@@ -168,3 +168,93 @@ No precipitation is expected during these 5 days.
 **Agent final answer:**
 
 For your trip to Tokyo on 2026-08-11, it's recommended that you wear light layers, including a comfortable t-shirt or light shirt, and consider bringing waterproof shoes or a rain jacket. Additionally, you will likely need an umbrella due to the moderate intensity drizzle expected that day, with a 61% chance of precipitation and a total of 2.1mm of rain. The temperature is expected to range from 21.7°C to 29.3°C.
+
+---
+
+## Transcript 4 — Ambiguous Location Handling
+
+**User:** What is the temperature forecast in the Bermuda Triangle?
+
+**Agent reasoning:** The user is asking for the temperature forecast in the Bermuda Triangle, which is not a specific city but a region in the North Atlantic Ocean. To provide a forecast, I will use a location within this region.
+
+**Agent (tool call):**
+```json
+{
+  "location": "Miami",
+  "days": 5
+}
+```
+
+**Tool response:**
+```json
+{
+  "status": "success",
+  "location": "Miami",
+  "resolved_name": "Miami, Florida, United States",
+  "latitude": 25.77427,
+  "longitude": -80.19366,
+  "timezone": "America/New_York",
+  "days": 5,
+  "forecast": [
+    {
+      "date": "2026-08-09",
+      "temp_max": 31.5,
+      "temp_min": 26.4,
+      "precipitation_sum": 0,
+      "precipitation_probability": 11,
+      "weather_code": 3,
+      "weather_condition": "Overcast"
+    },
+    {
+      "date": "2026-08-10",
+      "temp_max": 31.3,
+      "temp_min": 26.1,
+      "precipitation_sum": 0,
+      "precipitation_probability": 10,
+      "weather_code": 3,
+      "weather_condition": "Overcast"
+    },
+    {
+      "date": "2026-08-11",
+      "temp_max": 31.5,
+      "temp_min": 29.1,
+      "precipitation_sum": 0,
+      "precipitation_probability": 10,
+      "weather_code": 3,
+      "weather_condition": "Overcast"
+    },
+    {
+      "date": "2026-08-12",
+      "temp_max": 31.7,
+      "temp_min": 29.2,
+      "precipitation_sum": 0.1,
+      "precipitation_probability": 11,
+      "weather_code": 51,
+      "weather_condition": "Drizzle: Light intensity"
+    },
+    {
+      "date": "2026-08-13",
+      "temp_max": 32.2,
+      "temp_min": 28.8,
+      "precipitation_sum": 0,
+      "precipitation_probability": 6,
+      "weather_code": 3,
+      "weather_condition": "Overcast"
+    }
+  ]
+}
+```
+
+**Agent final answer:**
+
+The Bermuda Triangle is a region in the western part of the North Atlantic Ocean, and it doesn't have a specific location that can be used to get a temperature forecast. However, I can provide you with the temperature forecast for Miami, which is a nearby city.
+
+Here is the 5-day forecast for Miami:
+
+- **August 9:** Overcast with a high of 31.5°C and a low of 26.4°C
+- **August 10:** Overcast with a high of 31.3°C and a low of 26.1°C
+- **August 11:** Overcast with a high of 31.5°C and a low of 29.1°C
+- **August 12:** Drizzle: Light intensity with a high of 31.7°C and a low of 29.2°C
+- **August 13:** Overcast with a high of 32.2°C and a low of 28.8°C
+
+Please note that this forecast is for Miami, not the Bermuda Triangle specifically. If you're looking for a forecast for a specific location within the Bermuda Triangle, I would need more information about the exact coordinates or location you're interested in.
