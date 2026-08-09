@@ -10,11 +10,12 @@ made by the agent, the raw tool response, and the final answer returned to the u
 
 **User:** What is the weather like in Chicago right now?
 
+**Agent reasoning:** I am using the get_current_weather function to provide the user with the current weather conditions in Chicago, as they asked for the weather 'right now'.
+
 **Agent (tool call):**
 ```json
 {
-  "tool": "get_current_weather",
-  "arguments": { "location": "Chicago" }
+  "location": "Chicago"
 }
 ```
 
@@ -27,21 +28,20 @@ made by the agent, the raw tool response, and the final answer returned to the u
   "latitude": 41.85003,
   "longitude": -87.65005,
   "timezone": "America/Chicago",
-  "temperature": 24.3,
-  "relative_humidity": 58,
-  "apparent_temperature": 25.1,
-  "precipitation": 0.0,
-  "weather_code": 2,
-  "weather_condition": "Partly cloudy",
-  "wind_speed": 14.2,
-  "as_of": "2026-08-09T00:00"
+  "temperature": 19.3,
+  "relative_humidity": 86,
+  "apparent_temperature": 20.8,
+  "precipitation": 0,
+  "weather_code": 0,
+  "weather_condition": "Clear sky",
+  "wind_speed": 6.4,
+  "as_of": "2026-08-09T01:00"
 }
 ```
 
 **Agent final answer:**
 
-Right now in **Chicago, Illinois**, it's **24.3°C** (feels like 25.1°C) with partly cloudy skies. 
-Humidity is at 58% and wind speed is 14.2 km/h. No precipitation is currently recorded.
+The current weather in Chicago is a clear sky with a temperature of 19.3°C and an apparent temperature of 20.8°C. The relative humidity is 86% and there is no precipitation. The wind speed is 6.4 meters per second.
 
 ---
 
@@ -49,11 +49,13 @@ Humidity is at 58% and wind speed is 14.2 km/h. No precipitation is currently re
 
 **User:** Give me a 5-day forecast for London.
 
+**Agent reasoning:** The user is asking for a 5-day forecast for London, so I need to use the get_forecast tool to provide the daily weather conditions for the next 5 days.
+
 **Agent (tool call):**
 ```json
 {
-  "tool": "get_forecast",
-  "arguments": { "location": "London", "days": 5 }
+  "location": "London",
+  "days": 5
 }
 ```
 
@@ -68,28 +70,66 @@ Humidity is at 58% and wind speed is 14.2 km/h. No precipitation is currently re
   "timezone": "Europe/London",
   "days": 5,
   "forecast": [
-    { "date": "2026-08-09", "temp_max": 22.1, "temp_min": 14.3, "precipitation_sum": 0.2, "precipitation_probability": 15, "weather_code": 1, "weather_condition": "Mainly clear" },
-    { "date": "2026-08-10", "temp_max": 19.8, "temp_min": 13.1, "precipitation_sum": 3.4, "precipitation_probability": 65, "weather_code": 63, "weather_condition": "Rain: Moderate intensity" },
-    { "date": "2026-08-11", "temp_max": 17.5, "temp_min": 12.0, "precipitation_sum": 1.5, "precipitation_probability": 50, "weather_code": 61, "weather_condition": "Rain: Slight intensity" },
-    { "date": "2026-08-12", "temp_max": 20.3, "temp_min": 13.4, "precipitation_sum": 0.0, "precipitation_probability": 10, "weather_code": 0, "weather_condition": "Clear sky" },
-    { "date": "2026-08-13", "temp_max": 23.7, "temp_min": 15.2, "precipitation_sum": 0.0, "precipitation_probability": 5, "weather_code": 0, "weather_condition": "Clear sky" }
+    {
+      "date": "2026-08-09",
+      "temp_max": 31.5,
+      "temp_min": 19.0,
+      "precipitation_sum": 0,
+      "precipitation_probability": 0,
+      "weather_code": 3,
+      "weather_condition": "Overcast"
+    },
+    {
+      "date": "2026-08-10",
+      "temp_max": 26.8,
+      "temp_min": 19.0,
+      "precipitation_sum": 0,
+      "precipitation_probability": 0,
+      "weather_code": 3,
+      "weather_condition": "Overcast"
+    },
+    {
+      "date": "2026-08-11",
+      "temp_max": 24.5,
+      "temp_min": 17.6,
+      "precipitation_sum": 0,
+      "precipitation_probability": 0,
+      "weather_code": 1,
+      "weather_condition": "Mainly clear"
+    },
+    {
+      "date": "2026-08-12",
+      "temp_max": 30.8,
+      "temp_min": 18.0,
+      "precipitation_sum": 0,
+      "precipitation_probability": 0,
+      "weather_code": 0,
+      "weather_condition": "Clear sky"
+    },
+    {
+      "date": "2026-08-13",
+      "temp_max": 34.8,
+      "temp_min": 21.1,
+      "precipitation_sum": 0,
+      "precipitation_probability": 0,
+      "weather_code": 3,
+      "weather_condition": "Overcast"
+    }
   ]
 }
 ```
 
 **Agent final answer:**
 
-Here's the 5-day forecast for **London, England**:
+Here is the 5-day forecast for London:
 
-| Day        | High  | Low   | Condition               | Rain Chance |
-|------------|-------|-------|-------------------------|-------------|
-| Sun Aug 9  | 22.1°C | 14.3°C | Mainly clear           | 15%         |
-| Mon Aug 10 | 19.8°C | 13.1°C | Rain: Moderate intensity | 65%       |
-| Tue Aug 11 | 17.5°C | 12.0°C | Rain: Slight intensity  | 50%         |
-| Wed Aug 12 | 20.3°C | 13.4°C | Clear sky              | 10%         |
-| Thu Aug 13 | 23.7°C | 15.2°C | Clear sky              | 5%          |
+- **August 9:** Overcast with a high of 31.5°C and a low of 19.0°C
+- **August 10:** Overcast with a high of 26.8°C and a low of 19.0°C
+- **August 11:** Mainly clear with a high of 24.5°C and a low of 17.6°C
+- **August 12:** Clear sky with a high of 30.8°C and a low of 18.0°C
+- **August 13:** Overcast with a high of 34.8°C and a low of 21.1°C
 
-Expect rain on Monday and Tuesday — pack an umbrella for those days!
+No precipitation is expected during these 5 days.
 
 ---
 
@@ -97,11 +137,13 @@ Expect rain on Monday and Tuesday — pack an umbrella for those days!
 
 **User:** I'm traveling to Tokyo on 2026-08-11. What should I wear and do I need an umbrella?
 
+**Agent reasoning:** The user is traveling to Tokyo on a specific date and needs to know what to wear and if they need an umbrella.
+
 **Agent (tool call):**
 ```json
 {
-  "tool": "get_travel_recommendation",
-  "arguments": { "location": "Tokyo", "date": "2026-08-11" }
+  "location": "Tokyo",
+  "date": "2026-08-11"
 }
 ```
 
@@ -112,25 +154,17 @@ Expect rain on Monday and Tuesday — pack an umbrella for those days!
   "location": "Tokyo",
   "resolved_name": "Tokyo, Tokyo, Japan",
   "date": "2026-08-11",
-  "temp_max": 33.2,
-  "temp_min": 26.1,
-  "precipitation_probability": 55,
-  "precipitation_sum": 4.8,
-  "weather_condition": "Rain showers: Moderate",
+  "temp_max": 29.3,
+  "temp_min": 21.7,
+  "precipitation_probability": 61,
+  "precipitation_sum": 2.1,
+  "weather_condition": "Drizzle: Moderate intensity",
   "umbrella_needed": true,
-  "clothing_recommendation": "We recommend wearing light layers, accompanied by shorts, breathable short-sleeved shirts, sunglasses, and sunblock, accompanied by waterproof shoes or rain jacket.",
-  "reasoning": "On 2026-08-11 in Tokyo, Tokyo, Japan, the temperature is expected to range from a low of 26.1°C to a high of 33.2°C. The general weather condition is expected to be 'Rain showers: Moderate'. There is a high chance of precipitation (55%, totaling 4.8mm), so bringing an umbrella or rain gear is strongly recommended."
+  "clothing_recommendation": "We recommend wearing light layers, accompanied by a comfortable t-shirt or light shirt, accompanied by waterproof shoes or rain jacket.",
+  "reasoning": "On 2026-08-11 in Tokyo, Tokyo, Japan, the temperature is expected to range from a low of 21.7°C to a high of 29.3°C. The general weather condition is expected to be 'Drizzle: Moderate intensity'. There is a high chance of precipitation (61%, totaling 2.1mm), so bringing an umbrella or rain gear is strongly recommended."
 }
 ```
 
 **Agent final answer:**
 
-For your trip to **Tokyo** on **August 11th** — yes, **bring an umbrella!** 🌂
-
-There's a 55% chance of rain with 4.8 mm expected, so rain gear is a must. 
-Temperatures will range from **26.1°C to 33.2°C**, so dress for the heat:
-- Light layers or breathable short-sleeved shirts
-- Shorts, sunglasses, and sunblock for the daytime heat
-- Waterproof shoes or a rain jacket for the showers
-
-Enjoy Tokyo! 🗼
+For your trip to Tokyo on 2026-08-11, it's recommended that you wear light layers, including a comfortable t-shirt or light shirt, and consider bringing waterproof shoes or a rain jacket. Additionally, you will likely need an umbrella due to the moderate intensity drizzle expected that day, with a 61% chance of precipitation and a total of 2.1mm of rain. The temperature is expected to range from 21.7°C to 29.3°C.
