@@ -1,28 +1,21 @@
-# Weather Prediction MCP Server + Agent Bricks Dashboard
+# MCP Weather Agent Pipeline
 
-A Databricks bootcamp Day 3 assignment that builds a **Weather-Prediction MCP Server** backed by
-the free [Open-Meteo](https://open-meteo.com/) API, a **Databricks Agent Bricks agent** that
-calls it, and a **Flask-based weather dashboard** Databricks App.
+A **FastMCP weather data server** backed by the free [Open-Meteo](https://open-meteo.com/) API, a **Databricks Agent Bricks** configuration (system prompt, tool schema, transcripts), and an interactive **Flask weather dashboard** deployable as Databricks Apps.
 
 ---
 
 ## Architecture
 
-```
-User (chat)
-    │
-    ▼
-Databricks Agent Bricks agent
-    │  (MCP tool calls over streamable HTTP)
-    ▼
-weather_mcp_server.py  ──► weather_broker.py  ──► Open-Meteo API (free, no key needed)
-    (FastMCP server)          (HTTP adapter)         geocoding + forecast
+```mermaid
+flowchart LR
+    USER["User (Chat)"] --> AGENT["Databricks Agent Bricks<br/>(system_prompt + tool_config)"]
+    AGENT -- "MCP over Streamable HTTP" --> MCP["weather_mcp_server.py<br/>(FastMCP Server)"]
+    MCP --> BROKER["weather_broker.py<br/>(HTTP Adapter & Rules)"]
+    BROKER --> API["Open-Meteo API<br/>(Geocoding + Forecast)"]
 
-dashboard/app.py  ◄────────────────────────────────── same Open-Meteo API
-    (Flask dashboard)
-    │
-    ▼
-dashboard/templates/index.html  (browser UI)
+    BROWSER["Browser UI<br/>(dashboard/templates/index.html)"] --> FLASK["dashboard/app.py<br/>(Flask Dashboard)"]
+    FLASK --> DBROKER["dashboard/weather_broker.py"]
+    DBROKER --> API
 ```
 
 - **`weather_mcp_server.py`** — FastMCP server exposing 3 `@mcp.tool` endpoints over streamable HTTP.
@@ -176,3 +169,9 @@ See [`agent_artifacts/transcripts.md`](agent_artifacts/transcripts.md) for 3 ful
 | "What's the weather in Chicago right now?" | `get_current_weather("Chicago")` | 24.3°C, Partly cloudy |
 | "Give me a 5-day forecast for London." | `get_forecast("London", 5)` | Table with rain on Mon/Tue |
 | "I'm traveling to Tokyo on 2026-08-11 — what should I wear?" | `get_travel_recommendation("Tokyo", "2026-08-11")` | Umbrella needed; light + breathable + waterproof |
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
